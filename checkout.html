@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Sarthak Aesthetics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark p-3" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand brand-font" href="index.html">Sarthak Aesthetics</a>
+        </div>
+    </nav>
+
+    <div class="container py-5" style="margin-top: 80px;">
+        <h1 class="mb-5 text-center section-title">Checkout</h1>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-white border-bottom-0 pt-4 px-4">
+                        <h4 class="mb-0">Shipping Information</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="checkout-form">
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <label class="form-label">First name</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="form-label">Last name</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" placeholder="you@example.com" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Address</label>
+                                    <input type="text" class="form-control" placeholder="1234 Main St" required>
+                                </div>
+                                <div class="col-md-5">
+                                    <label class="form-label">Country</label>
+                                    <select class="form-select" required>
+                                        <option value="">Choose...</option>
+                                        <option>India</option>
+                                        <option>United States</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">State</label>
+                                    <select class="form-select" required>
+                                        <option value="">Choose...</option>
+                                        <option>Maharashtra</option>
+                                        <option>California</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Zip</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="same-address">
+                                <label class="form-check-label" for="same-address">Shipping address is the same as my
+                                    billing address</label>
+                            </div>
+
+                            <hr class="my-4">
+                            <h4 class="mb-3">Payment</h4>
+                            <div class="my-3">
+                                <div class="form-check">
+                                    <input id="credit" name="paymentMethod" type="radio" class="form-check-input"
+                                        checked required>
+                                    <label class="form-check-label" for="credit">Credit card</label>
+                                </div>
+                                <div class="form-check">
+                                    <input id="debit" name="paymentMethod" type="radio" class="form-check-input"
+                                        required>
+                                    <label class="form-check-label" for="debit">Debit card</label>
+                                </div>
+                            </div>
+                            <div class="row gy-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Name on card</label>
+                                    <input type="text" class="form-control" required>
+                                    <small class="text-muted">Full name as displayed on card</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Credit card number</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Expiration</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">CVV</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <button class="w-100 btn btn-custom btn-lg mt-4" type="submit">Place Order</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0">Order Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush mb-3" id="checkout-cart-summary">
+                            <!-- Items injected via JS -->
+                        </ul>
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="fw-bold fs-5">Total</span>
+                            <span class="fw-bold fs-5" id="checkout-total">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-5">
+                <div class="mb-4 text-success display-1">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+                <h3>Order Placed Successfully!</h3>
+                <p class="text-muted">Thank you for shopping with Sarthak Aesthetics.</p>
+                <a href="index.html" class="btn btn-custom mt-3">Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
